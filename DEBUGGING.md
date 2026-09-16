@@ -29,10 +29,11 @@
 
 **关键事实（实测）**：**内核运行时**把**全部** rule-provider 都当 **`type: file`** 加载，**没有一条是 `type: http`** —— **内核自己不联网去拉规则仓库**。远程抓取改由 **App 层**负责：App 在应用内下载 HTTPS provider → 校验 → 落成本地文件后交给内核（§2.1）。
 
-### 1.2 当前配置基线（2026-09-13）
+### 1.2 当前配置基线（2026-09-16）
 
 - **客户端**：Hako Clash **1.0.8**（macOS / 内核 mihomo `1.19.30`）。**自该版本起支持应用内刷新 provider（整体或单条）**，规则列表更新**不再需要删除 profile 重加**（机制见 §2）。
-- **29 个 rule-provider**，URL 全部走 **GitHub raw**（`raw.githubusercontent.com/wyk111wyk/clash_rules/main/...`），不依赖任何第三方 CDN。
+- **30 个 rule-provider**，URL 全部走 **GitHub raw**（`raw.githubusercontent.com/wyk111wyk/clash_rules/main/...`），不依赖任何第三方 CDN。
+- **2026-09-16 新增 `Telecom_dom`**（`Policy/Tool/telecom_domain.list`，**81 条**）→ `RULE-SET,Telecom_dom,🚀优选线路`，插在 `Airports_cls` 之后。收录境外电信运营商官网：美国/英国/中国港澳 + 旅行 eSIM + 东南亚六国本地运营商。
 - **广告表** = `AdBlockCore`（`AdRules/AdBlock_core.list`，**2944 条**精简强语义广告/追踪条目）；`AdBlock_reject.list`（**77748 条**全量）**未被任何配置引用**，仅作筛选素材保留。
 - **已删 5 张与 `GEOIP,CN` 冗余的 DIRECT 表**：`WeChat_dom/cls`、`ChinaASN_cls`、`SteamCN_dom`、`SpeedtestCN_dom`。
 - **`geox-url` 只留实际用到的 2 条**：`mmdb` + `geoip`（`asn` / `geosite` 已删）。
@@ -140,14 +141,17 @@ curl -s --compressed http://127.0.0.1:9090/providers/rules \
 | 境外 **AI / LLM 工具**走 `🤖境外LLM`（JP/SG/US） | `Policy/AI/llm_ai_domain.list` | 规避「香港节点被境外 LLM 拒绝」 |
 | 广告/跟踪**拦截** | `AdRules/AdBlock_core.list` | 排在很前，先于其它规则命中 |
 | 广告拦截**白名单** | `AdRules/AdBlock_direct.list` | 需放行的域加这里 |
+| **机场**官网/面板走 `🚀优选线路` | `Policy/Tool/airports_domain.list` | 断流时唯一的续费/取新域名入口，故走代理而非 DIRECT |
+| **电信运营商**官网（保号卡 / 旅行 eSIM / 东南亚本地）走 `🚀优选线路` | `Policy/Tool/telecom_domain.list` | 引用行 `RULE-SET,Telecom_dom,🚀优选线路`，需 config 侧已注册该 provider |
 | 其它分类 | `Policy/{AI,Apple,Game,Tool,CN,Global}/` | 按业务分目录 |
 
 **优先级口径**：策略由引用方 config 的 `RULE-SET` 行决定，**按 rules 段顺序自上而下匹配、先命中先决**；list 只装域名、不带策略。「想直连」→ 放进排在前面的 DIRECT 列表。
 
-**两个容易漏的形态**：
+**三个容易漏的形态**：
 
 - **裸 IP 连接**：工具自行解析 DNS 后直连 IP（如 `172.217.117.4:443`），**没有域名**，域名规则看不到 → 必须由 `Policy/AI/llm_ai_classical.list` 的 `IP-CIDR,...,no-resolve` 兜底。
 - **Google 自有顶级域 `.goog`**：`googleapis.com` 通配**覆盖不到** `.goog`（如 `antigravity-unleash.goog`）。查缺口见 §12。
+- **WiFi Calling / VoLTE 等运营商 IMS 流量**：走 **ePDG 的 IPSec/IKEv2 隧道**，连接目标是**运营商 IP 段**、不是「域名 + TLS」→ **域名规则完全匹配不到**。所以「把运营商官网加进代理规则」只能让**官网 / App / 充值页**可达，**不会**改善 WiFi Calling 注册与收码。要动这块得从运营商 ePDG **IP 段**（`IP-CIDR,...,no-resolve`）与 DNS 入手，是另一个问题。
 
 ---
 

@@ -13,6 +13,7 @@
 - `Custom/` 自定义临时规则（手工维护；custom_proxy 走优选 / custom_direct 直连）
 - `Policy/` 分流列表，按类别分目录：AI / Apple / Game / Tool / CN / Global
   （*_domain.list 为 domain 行为，*_classical.list 为 classical 行为）
+  - `Policy/Tool/` 服务商官网类：`airports_domain.list`（机场官网/面板）、`telecom_domain.list`（境外电信运营商官网：保号卡 / 旅行 eSIM / 东南亚本地）
 - 行格式为 mihomo 规则文件原生格式，策略由引用方 config 的 RULE-SET 行决定
 - 维护方式：直接编辑对应 `*.list` 并推送；客户端**刷新 provider**（改了哪条刷哪条，或「刷新全部 provider」）即生效，
   **Hako 1.0.8 起无需再删除 profile 重新添加**（详见 `DEBUGGING.md` §2.1、§6）
