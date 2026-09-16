@@ -1,0 +1,150 @@
+# 电信运营商官网 (境外保号卡 / 旅行 eSIM / 海外本地运营商)
+# 落点: config `RULE-SET,Telecom_dom,🚀优选线路`
+# 手工维护; mihomo 规则文件不支持行内注释, 注释必须独立成行
+#
+# 收录口径: 运营商官网/面板/充值页 —— 断流或域名被墙时的唯一自救入口, 故走代理而非直连
+#   · 直连实测被 403(按地区拒大陆 IP) / TLS 重置 / 完全不通 的, 必须走代理
+#   · 直连本可通、但只靠 `MATCH,出站兜底` 碰巧接力的, 显式收录以求路由确定
+#   · 已由 Global_dom 覆盖的(giffgaff/vodafone.co.uk/cuniq/smartone)此处显式补录, 不依赖上游表增删
+#   · 已做冲突检查: 全部条目与 AdBlock_core(REJECT) 无交集
+#
+# ⚠️ 边界提醒: WiFi Calling 不走域名规则 —— 它是 ePDG 的 IPSec/IKEv2 隧道, 连的是运营商 IP 段,
+#    域名规则匹配不到。本表只解决「官网 / App / 充值页」的可达性, 不要让别的问题背这个锅。
+# ──────────────────────────────────────────────────────────────────────────────
+
+# ══ 美国 US ══
+# Ultra Mobile (T-Mobile 旗下虚商, $3 PayGo 紫卡; 其漫游线为 Go Roam)
++.ultramobile.com
++.ultra.me
+# Mint Mobile (Ultra 同集团)
++.mintmobile.com
+# Tello Mobile
++.tello.com
+# 1Psim
++.1psim.com
+# RedPocket
++.redpocket.com
+# US Mobile
++.usmobile.com
+# T-Mobile US
++.t-mobile.com
+# Lyca Mobile US
++.lycamobile.us
+
+# ══ 英国 UK ══
+# giffgaff (O2 旗下虚商, 零月租保号)
++.giffgaff.com
+# Vodafone UK
++.vodafone.co.uk
+# CMLink (中国移动国际)
++.cmlink.com
+# CTExcel (中国电信欧洲; 裸域无 A 记录, 站点在 www)
++.ctexcel.com
+# Three UK
++.three.co.uk
+# EE
++.ee.co.uk
+# O2 UK
++.o2.co.uk
+# iD Mobile (Three 网络)
++.idmobile.co.uk
+# VOXI (Vodafone 旗下)
++.voxi.co.uk
+# Tesco Mobile
++.tescomobile.com
+# Lebara
++.lebara.com
+# Talk Home
++.talkhome.co.uk
+# Lyca Mobile UK
++.lycamobile.co.uk
+
+# ══ 中国香港 HK ══
+# Club Sim (CSL 旗下)
++.clubsim.com.hk
+# CSL
++.csl.com.hk
+# 3 Hong Kong (3HK; SoSIM 页面亦挂在此域下)
++.three.com.hk
+# CUniq 中国联通香港
++.cuniq.com
+# SmarTone 數碼通
++.smartone.com
+
+# ══ 中国澳门 MO ══
+# CTM 澳门电讯
++.ctm.net
+
+# ══ 旅行 eSIM (全球) ══
++.airalo.com
++.ubigi.com
++.holafly.com
++.keepgo.com
++.esim.gg
++.esimplus.me
++.getnomad.app
+
+# ══ 东南亚 SEA ══
+# 新加坡 Singapore
++.singtel.com
++.starhub.com
++.m1.com.sg
++.simba.sg
++.gomo.sg
++.circles.life
++.zero1.sg
+
+# 马来西亚 Malaysia
++.maxis.com.my
++.celcomdigi.com
++.celcom.com.my
++.digi.com.my
++.u.com.my
++.hotlink.com.my
++.tunetalk.com
++.onexox.my
++.yes.my
++.tm.com.my
+
+# 泰国 Thailand
++.ais.co.th
++.true.th
++.dtac.co.th
++.ntplc.co.th
++.esim2fly.com
+
+# 越南 Vietnam
++.viettel.vn
++.viettel.com.vn
++.vinaphone.com.vn
++.vnpt.com.vn
++.mobifone.vn
++.vietnamobile.com.vn
+
+# 印度尼西亚 Indonesia (Indosat 现用主域为 ioh.co.id)
++.telkomsel.com
++.telkom.co.id
++.ioh.co.id
++.indosat.com
++.indosatooredoo.com
++.xl.co.id
++.tri.co.id
++.smartfren.com
+
+# 菲律宾 Philippines
++.globe.com.ph
++.smart.com.ph
++.pldt.com
++.dito.ph
+
+# 柬埔寨 Cambodia
++.metfone.com.kh
++.cellcard.com.kh
++.smart.com.kh
+
+# 老挝 Laos
++.unitel.com.la
++.laotel.com
+
+# 文莱 Brunei
++.dst.com.bn
