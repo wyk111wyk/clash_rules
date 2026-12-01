@@ -13,6 +13,9 @@ DOMAIN-SUFFIX,123pan.com
 # 后缀匹配: 小米路由器管理域名
 DOMAIN-SUFFIX,miwifi.com
 
+# 后缀匹配: 自建 AmosPortal / 阿里云服务域名直连
+DOMAIN-SUFFIX,amosstudio.com.cn
+
 # 精确 IP: 运营商级 NAT 段(CGNAT)直连, no-resolve 必加
 IP-CIDR,100.64.0.0/10,no-resolve
 
