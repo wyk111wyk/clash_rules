@@ -1,3 +1,14 @@
+#    (category-ai-!cn + google-gemini), 已剔除 Envato/Datadog/Sentry 等非 AI 站点。
+#    Google 网段 IP-CIDR 兜底。
+#    新上线 .goog 服务再次漏网。
+#    社区通用做法是逐条列举; 这里直接收 +.goog 兜底整个 .goog TLD, 避免 Google
+#    被 Google 拒绝。LLM_AI 规则排在 Global 之前, 优先命中 🤖境外LLM(日本/新加坡/美国)。
+#    避免 storage/play/daily-cloudcode-pa/lh3 等配套域漏到 Global(🚀优选线路=优先香港)
+# 1) Google AI 配套基础设施: 全后缀收录 googleapis.com / googleusercontent.com,
+# 2) Anti-Gravity 使用 Google 自有 .goog 顶级域(antigravity-unleash.goog 等),
+# 3) 数据来源: MetaCubeX/meta-rules-dat geosite 官方分类
+# 4) 裸 IP 连接(如 172.217.117.4)看不到域名, 由 llm_ai_classical.list 的
+# ── 备注 ──
 +.agentclientprotocol.com
 +.ai.google.dev
 +.ai.meta.com
@@ -6,9 +17,12 @@
 +.aihubmix.com
 +.aistudio.google.com
 +.aitestkitchen.withgoogle.com
++.ant.dev
 +.anthropic.com
++.anthropic.team
 +.antigravity-unleash.goog
 +.antigravity.google
++.antspace.dev
 +.anyscale.com
 +.anythingllm.com
 +.arena.ai
@@ -20,6 +34,7 @@
 +.cerebras.ai
 +.character.ai
 +.chat.com
++.chatbotclaude.com
 +.chatgpt.com
 +.chatgpt.livekit.cloud
 +.chatgpt.site
@@ -29,9 +44,16 @@
 +.ciciaicdn.com
 +.clau.de
 +.claude.ai
++.claude.app
 +.claude.com
++.claude.dev
++.claude.new
++.claude.site
++.claudeacademy.com
 +.claudemcpclient.com
 +.claudemcpcontent.com
++.claudepages.dev
++.claudestudio.com
 +.claudeusercontent.com
 +.clawhub.ai
 +.client-api.arkoselabs.com
@@ -222,6 +244,8 @@ copilot-telemetry.githubusercontent.com
 copilot-workspace.githubnext.com
 copilotprodattachments.blob.core.windows.net
 generativelanguage.googleapis.com
+http-intake.logs.us5.datadoghq.com
+o1158394.ingest.us.sentry.io
 openai-api.arkoselabs.com
 openaiassets.blob.core.windows.net
 openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
@@ -231,14 +255,3 @@ pplx-res.cloudinary.com
 production-openaicom-storage.azureedge.net
 servd-anthropic-website.b-cdn.net
 webchannel-alkalimakersuite-pa.clients6.google.com
-# ── 备注 ──
-# 1) Google AI 配套基础设施: 全后缀收录 googleapis.com / googleusercontent.com,
-#    避免 storage/play/daily-cloudcode-pa/lh3 等配套域漏到 Global(🚀优选线路=优先香港)
-#    被 Google 拒绝。LLM_AI 规则排在 Global 之前, 优先命中 🤖境外LLM(日本/新加坡/美国)。
-# 2) Anti-Gravity 使用 Google 自有 .goog 顶级域(antigravity-unleash.goog 等),
-#    社区通用做法是逐条列举; 这里直接收 +.goog 兜底整个 .goog TLD, 避免 Google
-#    新上线 .goog 服务再次漏网。
-# 3) 数据来源: MetaCubeX/meta-rules-dat geosite 官方分类
-#    (category-ai-!cn + google-gemini), 已剔除 Envato/Datadog/Sentry 等非 AI 站点。
-# 4) 裸 IP 连接(如 172.217.117.4)看不到域名, 由 llm_ai_classical.list 的
-#    Google 网段 IP-CIDR 兜底。
