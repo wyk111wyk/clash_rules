@@ -38,3 +38,6 @@ DOMAIN-SUFFIX,steampipe-partner.akamaized.net
 
 # Apple Xcode 下载渠道
 DOMAIN-SUFFIX,updates.cdn-apple.com
+
+# 后缀匹配: 电影港资源站（源站拦截海外代理，国内直连可达）
+DOMAIN-SUFFIX,8dy.net

@@ -9,7 +9,6 @@ DOMAIN-SUFFIX,pastebin.com
 DOMAIN-SUFFIX,wowgirls.com
 DOMAIN-SUFFIX,annonce.cz
 DOMAIN-SUFFIX,emerans.com
-DOMAIN-SUFFIX,8dy.net
 
 # 关键词匹配: 域名任意位置含 sci-hub 即命中
 DOMAIN-KEYWORD,sci-hub
